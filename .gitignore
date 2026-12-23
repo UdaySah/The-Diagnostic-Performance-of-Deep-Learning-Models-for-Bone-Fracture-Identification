@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.kaggle.json
+kaggle.json
+.kaggle/
+*.weights.h5
+*.keras
+*.h5
+/kaggle/working/
+/final_medical_pipeline_v45*/
