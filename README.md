@@ -138,13 +138,13 @@ Full preprocessing crops suitable dark borders, selectively inpaints isolated br
 
 For foreground values x with mean μ and standard deviation σ, the full-input transform is
 
-$$x'=\operatorname{clip}((x-\mu)\min(50/\max(\sigma,10^{-3}),3)+127.5,0,255).$$
+$$x'=\mathrm{clip}((x-\mu)\min(50/\max(\sigma,10^{-3}),3)+127.5,0,255).$$
 
 Foreground is defined by mean RGB intensity greater than 20. Background is preserved. When too few foreground values are available, image-wide statistics are used. Architecture-specific normalization follows.
 
 Perceptual and difference hashes are screened using Hamming distance
 
-$$d_H(a,b)=\operatorname{popcount}(a\oplus b).$$
+$$d_H(a,b)=\mathrm{popcount}(a\oplus b).$$
 
 Candidate links are assessed with visual corroboration and grouping rules. The screening thresholds are not proof of common patient identity. The group assignment minimizes weighted squared deviations from target partition counts, subject to class and group-support checks. The actual policy and exclusions are saved in the audit.
 
@@ -183,11 +183,11 @@ $$\mathrm{Brier}=\frac1N\sum_i(p_i-y_i)^2.$$
 
 Expected calibration error uses 10 equal-width probability bins
 
-$$\mathrm{ECE}_{10}=\sum_{b=1}^{10}\frac{|B_b|}{N}|\operatorname{mean}_{i\in B_b}p_i-\operatorname{mean}_{i\in B_b}y_i|.$$
+$$\mathrm{ECE}_{10}=\sum_{b=1}^{10}\frac{|B_b|}{N}|\mathrm{mean}_{i\in B_b}p_i-\mathrm{mean}_{i\in B_b}y_i|.$$
 
 Logistic calibration is fitted on the reserved calibration cohort using clipped logits
 
-$$q_i=\sigma(a\,\operatorname{logit}(\operatorname{clip}(p_i,10^{-6},1-10^{-6}))+b).$$
+$$q_i=\sigma(a\,\mathrm{logit}(\mathrm{clip}(p_i,10^{-6},1-10^{-6}))+b).$$
 
 The fit uses L2-regularized logistic regression. A nonpositive fitted slope falls back to a = 1, b = 0. Thresholds include 0.5, the Youden threshold maximizing sensitivity + specificity − 1, and the largest observed threshold meeting 90% or 95% sensitivity on calibration data. These targets are not guaranteed on external data. MURA abnormality scores are not fracture-calibrated by default.
 
@@ -199,7 +199,7 @@ The main held-out comparisons use paired cluster bootstrap resampling. A cluster
 
 For each metric, the 95% percentile interval is
 
-$$[\operatorname{quantile}_{0.025}(T^*),\operatorname{quantile}_{0.975}(T^*)].$$
+$$[\mathrm{quantile}_{0.025}(T^*),\mathrm{quantile}_{0.975}(T^*)].$$
 
 The default is 2,000 draws for individual metric intervals and 5,000 for paired AUROC differences. Resamples without both classes are excluded. For models A and B, the observed difference is $\Delta=\mathrm{AUC}_A-\mathrm{AUC}_B$. The approximate centered two-sided bootstrap p-value is
 
